@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#2C4A9C">
+<title>שם טוב – קידום ממומן</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap">
+<style>
+:root{--ink:#1d2747;--navy:#2C4A9C;--cream:#F7F3EA;--card:#fffdf8;--line:#e2dac8;--soft:#5d6377;--good:#1d6b45;--mid:#8a5300;--bad:#a8321a}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--cream);color:var(--ink);font:400 17px/1.55 Rubik,Arial,sans-serif;font-variant-numeric:tabular-nums}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid #C7A24A;outline-offset:2px}
+.top{background:var(--navy);color:#fff}
+.in{max-width:860px;margin:0 auto;padding:0 16px}
+.top>div.in{padding-top:20px;padding-bottom:12px}
+h1{font-size:25px;line-height:1.25;font-weight:700;margin:0}
+.upd{margin:4px 0 0;color:#dfe6f8;font-size:16px}
+.stale{background:#fbe6c8;color:#5b3600;padding:10px 0}
+.bar{position:sticky;top:0;z-index:5;background:var(--cream);border-bottom:1px solid var(--line);padding:10px 0}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);background:#e9e2d2;border-radius:10px;padding:3px}
+.tabs button{border:0;background:none;border-radius:8px;min-height:44px;font-weight:500}
+.tabs button[aria-pressed=true]{background:var(--navy);color:#fff}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px}
+.nav b{font-size:18px;text-align:center;line-height:1.3}
+.nav small{display:block;font-weight:400;font-size:14px;color:var(--soft)}
+.nav button{min-width:78px;min-height:44px;border:1px solid var(--line);background:var(--card);border-radius:8px}
+.nav button:disabled{opacity:.35;cursor:default}
+main.in{padding-top:22px;padding-bottom:48px}
+section{margin:0 0 30px}
+h2{font-size:20px;line-height:1.3;margin:0 0 10px;font-weight:700}
+.nums{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.nums div{background:var(--card);padding:13px 14px}
+.nums span{display:block;color:var(--soft);font-size:15px}
+.nums strong{display:block;font-size:27px;line-height:1.25;font-weight:700}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:4px 14px}
+.goal{display:grid;grid-template-columns:1fr auto;gap:0 12px;padding:11px 0;border-bottom:1px solid var(--line)}
+.goal:last-child{border:0}
+.goal strong{font-weight:700;font-size:19px}
+.goal .g{color:var(--soft);font-size:15px}
+.st{font-weight:500;font-size:15px;text-align:left}
+.good{color:var(--good)}.mid{color:var(--mid)}.bad{color:var(--bad)}
+.chart{position:relative;display:flex;align-items:flex-end;gap:6px;height:190px;padding-top:26px}
+.chart button{flex:1;min-width:0;height:100%;border:0;background:none;padding:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:2px}
+.chart i{display:block;width:100%;max-width:64px;background:#a9b7dc;border-radius:4px 4px 0 0;min-height:2px}
+.chart button[aria-pressed=true] i{background:var(--navy)}
+.chart em{font-style:normal;font-weight:500;font-size:15px;line-height:1.2;position:relative;z-index:1;background:var(--card);padding:0 3px;border-radius:3px}
+.chart span{font-size:13px;color:var(--soft);height:20px;white-space:nowrap}
+.line{position:absolute;right:0;left:0;border-top:2px dashed var(--ink);opacity:.55;pointer-events:none}
+.hint{color:var(--soft);font-size:15px;margin:8px 0 10px}
+.camp{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:14px;overflow:hidden}
+.camp>header{padding:14px 14px 10px}
+.camp h3{margin:0;font-size:19px;line-height:1.3}
+.camp .orig{color:var(--soft);font-size:14px;margin:0}
+.camp .run{font-size:15px;font-weight:500;margin:2px 0 0}
+.vals{display:grid;grid-template-columns:repeat(3,1fr);gap:8px 10px;margin:0;padding:0 14px 12px}
+.vals dt{color:var(--soft);font-size:14px;line-height:1.3}
+.vals dd{margin:0;font-weight:500;font-size:17px;line-height:1.35}
+.ad{border-top:1px solid var(--line);padding-top:10px;background:#fbf8f0}
+.ad h4{margin:0 0 6px;padding:0 14px;font-size:16px;font-weight:700}
+.empty{color:var(--soft)}
+.views{display:grid;grid-template-columns:repeat(4,1fr);gap:2px}
+.views[hidden]{display:none}
+.views button{border:0;background:none;color:#dfe6f8;min-height:48px;padding:0 2px;border-bottom:4px solid transparent;font-weight:500;font-size:17px}
+.views button[aria-pressed=true]{color:#fff;border-color:#fff}
+.lead{margin:0 0 14px}
+.tbl{width:100%;border-collapse:collapse;font-size:16px}
+.tbl caption{text-align:right;font-weight:700;padding:14px 14px 4px}
+.tbl th,.tbl td{text-align:right;padding:8px 5px;border-top:1px solid var(--line);font-weight:400;vertical-align:top}
+.tbl thead th{color:var(--soft);font-size:14px;line-height:1.25;border:0;vertical-align:bottom}
+.tbl tbody th{font-weight:500;min-width:58px}
+.tbl th:first-child,.tbl td:first-child{padding-right:14px}.tbl th:last-child,.tbl td:last-child{padding-left:14px}
+.tbl td{white-space:nowrap}
+.big{padding:0 14px 6px;margin:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:14px}
+.card h3{margin:0;font-size:19px;line-height:1.3}
+.card p{margin:6px 0 0}
+.card .g{color:var(--soft);font-size:15px}
+.post{display:grid;grid-template-columns:1fr;gap:12px}
+.post img{width:100%;height:auto;max-width:440px;aspect-ratio:1;object-fit:cover;border-radius:8px;display:block}
+.post .txt{white-space:pre-line;overflow-wrap:anywhere}
+.cta{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;background:var(--navy);color:#fff;border-radius:8px;text-decoration:none;font-weight:500}
+.notes{margin:0;padding:0 20px 0 0}
+.notes li{margin-bottom:6px}
+#msg{padding:40px 0;font-size:18px}
+@media(min-width:680px){.nums{grid-template-columns:repeat(4,1fr)}.vals{grid-template-columns:repeat(6,1fr)}h1{font-size:30px}.chart{height:220px}.post.pic{grid-template-columns:1fr 260px}}
+@media print{.bar{position:static}.nav button{display:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="in"><h1>שם טוב – קידום ממומן</h1><p class="upd" id="upd">טוען נתונים…</p></div><nav class="in views" id="views" aria-label="אזורים בדף" hidden><button data-v="results">תוצאות</button><button data-v="aud">קהלים</button><button data-v="posts">פוסטים</button><button data-v="events">אירועים</button></nav></header>
+<div class="stale" id="stale" hidden><div class="in">הנתונים לא עודכנו כבר כמה ימים. המספרים כאן נכונים עד התאריך שלמעלה.</div></div>
+<div class="in" id="msg" role="status" hidden></div>
+<div id="app" hidden>
+<div id="v-results">
+  <div class="bar"><div class="in">
+    <div class="tabs" role="group" aria-label="תקופה">
+      <button data-p="day">יומי</button><button data-p="week">שבועי</button><button data-p="month">חודשי</button>
+    </div>
+    <div class="nav"><button id="prev">הקודם</button><b id="name" aria-live="polite"></b><button id="next">הבא</button></div>
+  </div></div>
+  <main class="in">
+    <section><h2>כל הקמפיינים יחד</h2><div class="nums" id="nums"></div></section>
+    <section><h2>מול היעדים</h2><div class="box" id="goals"></div></section>
+    <section><h2 id="chartTitle"></h2><div class="box"><p class="hint" id="chartHint"></p><div class="chart" id="chart"></div></div></section>
+    <section><h2>לפי קמפיין ומודעה</h2><div id="camps"></div></section>
+    <section><h2>איך לקרוא את המספרים</h2><ul class="notes">
+      <li>ביום אחד יש מעט הזמנות. את התוצאות שופטים לפי שבוע שלם.</li>
+      <li>פייסבוק סופרת גם מי שרק ראה מודעה והזמין תוך יום, לכן מספר ההזמנות כאן גבוה מהאמת.</li>
+      <li>פנייה היא שיחה חדשה בוואטסאפ, לא אירוע שנסגר.</li>
+      <li>הזמנות מתעדכנות גם לאחור, אז מספר של יום קודם יכול להשתנות מעט.</li>
+    </ul></section>
+  </main>
+</div>
+<main class="in" id="v-aud" hidden></main>
+<main class="in" id="v-posts" hidden></main>
+<main class="in" id="v-events" hidden></main>
+</div>
+<script>
+'use strict';
+// ---- היעדים ----
+const GOAL={cost:50,alarm:75,weekOrders:10,roas:6.5,monthOrders:43,monthValue:14000,chat:70,chatAlarm:120};
+const MAIN='קמפיין מכיורת TABIT 11.11',EVENTS='קמפיין ווטסאפ אירועים 09/12 עם מספר חדש',EVENTS_BUDGET=10,EVENTS_FROM='2026-12-19';
+const NAMES={
+ 'קמפיין מכיורת TABIT 11.11':'הזמנות לשבת',
+ 'קמפיין ווטסאפ אירועים 09/12 עם מספר חדש':'אירועים בוואטסאפ',
+ 'קמפיין ווטסאפ אירועים 19/11':'אירועים בוואטסאפ, הקודם',
+ 'קמפיין ווטסאפ אירועים 09/12':'אירועים בוואטסאפ, 9.12',
+ 'קמפיין ווטסאפ לידים אירועים 08.11':'אירועים בוואטסאפ, 8.11',
+ 'קמפיין חדש 08.11':'הזמנות, 8.11'};
+const plan=(d)=>{const w=dow(d),n=d>='2026-12-30';return w===3?(n?135:90):w===4?(n?180:135):w===5?(n?90:180):15};
+
+const $=(s)=>document.querySelector(s);
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const num=(v)=>Math.round(v).toLocaleString('he-IL');
+const nis=(v)=>v>0&&v<1?'פחות מ-1 ₪':num(v)+' ₪';
+const DAY=864e5,DN=['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'],MN=['ינואר','פברואר','מרץ','אפריל','מאי','יוני','יולי','אוגוסט','ספטמבר','אוקטובר','נובמבר','דצמבר'];
+const T=(d)=>Date.parse(d+'T00:00:00Z'),iso=(t)=>new Date(t).toISOString().slice(0,10),dow=(d)=>new Date(T(d)).getUTCDay();
+const dm=(d)=>+d.slice(8)+'.'+ +d.slice(5,7);
+const isChat=(c)=>/ווטסאפ|וואטסאפ/.test(c);
+const sum=(rows)=>rows.reduce((a,r)=>{for(const k of ['spend','orders','value','chats','imp','clicks'])a[k]+=r[k];return a},{spend:0,orders:0,value:0,chats:0,imp:0,clicks:0});
+
+let R=[],last='',P={},mode='week',idx=0;
+
+function periods(){
+  const days=[...new Set(R.map(r=>r.date))].sort(),a=days[0];last=days[days.length-1];
+  const all=[];for(let t=T(a);t<=T(last);t+=DAY)all.push(iso(t));
+  const by=(key,make)=>{const m=new Map();for(const d of all){const k=key(d);if(!m.has(k))m.set(k,{k,days:[]});m.get(k).days.push(d)}return[...m.values()].map(make)};
+  P.day=all.map(d=>({days:[d],name:'יום '+DN[dow(d)]+' '+dm(d),short:dm(d),full:true}));
+  P.week=by(d=>iso(T(d)-dow(d)*DAY),p=>{const e=iso(T(p.k)+6*DAY);return{days:p.days,name:'שבוע '+dm(p.k)+' עד '+dm(e),short:dm(p.k),full:p.days.length===7,of:7}});
+  P.month=by(d=>d.slice(0,7),p=>{const len=new Date(Date.UTC(+p.k.slice(0,4),+p.k.slice(5),0)).getUTCDate();return{days:p.days,name:MN[+p.k.slice(5)-1]+' '+p.k.slice(0,4),short:MN[+p.k.slice(5)-1],full:p.days.length===len,of:len}});
+}
+const rowsOf=(p)=>{const s=new Set(p.days);return R.filter(r=>s.has(r.date))};
+const start=(m)=>{const l=P[m];if(m!=='week')return l.length-1;for(let i=l.length-1;i>=0;i--)if(l[i].full)return i;return l.length-1};
+
+function goalRow(label,val,goal,st,txt){
+  const d=el('div','goal');
+  const a=el('div');a.append(el('div',null,label),el('strong',null,val));
+  const b=el('div','st');b.append(el('div','g',goal),el('div',st,txt));
+  d.append(a,b);return d;
+}
+const verdict=(ok,near)=>ok?['good','✓ עומד ביעד']:near?['mid','● קרוב ליעד']:['bad','▲ לא עומד ביעד'];
+const costV=(c,g,al)=>c<=g?['good','✓ עומד ביעד']:c<=al?['mid','● מעל היעד, לעקוב']:['bad','▲ יקר מדי, לטפל'];
+
+function render(){
+  const p=P[mode][idx],rows=rowsOf(p),t=sum(rows),main=sum(rows.filter(r=>r.campaign===MAIN)),chat=sum(rows.filter(r=>isChat(r.campaign)));
+  document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===mode));
+  $('#prev').disabled=idx===0;$('#next').disabled=idx===P[mode].length-1;
+  $('#name').textContent=p.name;
+  if(!p.full)$('#name').append(el('small',null,(p.days.length===1?'יום אחד':p.days.length+' ימים')+' מתוך '+p.of));
+  $('#nums').replaceChildren(...[['יצא על פרסום',nis(t.spend)],['הזמנות',num(t.orders)],['שווי ההזמנות',nis(t.value)],['פניות לאירועים',num(t.chats)]].map(([l,v])=>{const d=el('div');d.append(el('span',null,l),el('strong',null,v));return d}));
+
+  const g=[];
+  if(mode==='day'){
+    const pl=plan(p.days[0]),bad=main.spend<pl*.5||main.spend>pl*1.75;
+    g.push(goalRow('הוצאה, הזמנות לשבת',nis(main.spend),'תקציב ליום: '+nis(pl),bad?'bad':'good',bad?'▲ לא לפי התכנון, לבדוק':'✓ לפי התכנון'));
+    if(p.days[0]>=EVENTS_FROM){const e=sum(rows.filter(r=>r.campaign===EVENTS)).spend;g.push(goalRow('הוצאה, אירועים בוואטסאפ',nis(e),'תקציב ליום: '+nis(EVENTS_BUDGET),...(e?['good','✓ הוצג']:[0,6].includes(dow(p.days[0]))?['mid','● לא הוצג, רגיל בשבת וראשון']:['bad','▲ לא הוצג, לבדוק'])))}
+  }else{
+    const share=p.days.length/p.of,go=mode==='week'?GOAL.weekOrders:GOAL.monthOrders,need=go*share;
+    const v=verdict(main.orders>=need,main.orders>=need*.7);
+    if(!p.full&&v[0]==='good')v[1]='✓ בקצב ליעד';else if(!p.full)v[1]=v[0]==='mid'?'● קצת מתחת לקצב':'▲ מתחת לקצב';
+    g.push(goalRow('הזמנות לשבת',num(main.orders),'יעד: '+go+(mode==='week'?' בשבוע':' בחודש'),...v));
+    if(main.orders)g.push(goalRow('מחיר להזמנה',nis(main.spend/main.orders),'יעד: עד '+GOAL.cost+' ₪',...costV(main.spend/main.orders,GOAL.cost,GOAL.alarm)));
+    if(main.spend){const r=main.value/main.spend;g.push(goalRow('חזר על כל שקל פרסום',r.toFixed(1)+' ₪','יעד: '+GOAL.roas+' ₪',...verdict(r>=GOAL.roas,r>=GOAL.roas*.7)))}
+    if(chat.spend)g.push(chat.chats?goalRow('מחיר לפנייה, אירועים',nis(chat.spend/chat.chats),'יעד: עד '+GOAL.chat+' ₪',...costV(chat.spend/chat.chats,GOAL.chat,GOAL.chatAlarm)):goalRow('פניות לאירועים','0','יצא '+nis(chat.spend),'bad','▲ אין פניות'));
+  }
+  if(mode==='week'&&!p.full)g.forEach(x=>{const s=x.querySelector('.st').lastChild;s.className='g';s.textContent='השבוע עוד לא נגמר'});
+  $('#goals').replaceChildren(...g);
+
+  const n=mode==='day'?10:8,from=Math.max(0,Math.min(idx-n+1+(P[mode].length-1-idx>1?2:P[mode].length-1-idx),P[mode].length-n)),list=P[mode].slice(from,from+n);
+  const ov=list.map(q=>sum(rowsOf(q).filter(r=>r.campaign===MAIN)).orders),line=mode==='week'?GOAL.weekOrders:mode==='month'?GOAL.monthOrders:0,max=Math.max(1,line,...ov);
+  $('#chartTitle').textContent='הזמנות לשבת בכל '+{day:'יום',week:'שבוע',month:'חודש'}[mode];
+  $('#chartHint').textContent=(line?'הקו המקווקו הוא היעד: '+line+'. ':'')+'נגיעה בעמודה פותחת את התקופה.';
+  const ch=$('#chart'),H=ch.clientHeight-26-42;
+  ch.replaceChildren(...list.map((q,i)=>{const b=el('button');b.setAttribute('aria-pressed',from+i===idx);b.setAttribute('aria-label',q.name+': '+ov[i]+' הזמנות');const bar=el('i');bar.style.height=Math.max(2,ov[i]/max*H)+'px';b.append(el('em',null,ov[i]),bar,el('span',null,q.short));b.onclick=()=>{idx=from+i;render()};return b}));
+  if(line){const l=el('div','line');l.style.bottom=22+line/max*H+'px';ch.append(l)}
+
+  const names=[...new Set(rows.map(r=>r.campaign))].sort((a,b)=>(b===MAIN)-(a===MAIN)||sum(rows.filter(r=>r.campaign===b)).spend-sum(rows.filter(r=>r.campaign===a)).spend);
+  $('#camps').replaceChildren(...(names.length?names.map(c=>camp(c,rows.filter(r=>r.campaign===c))):[el('p','empty','לא הוצגו מודעות בתקופה הזו.')]));
+}
+function vals(s,c){
+  const chat=isChat(c),res=chat?s.chats:s.orders,dl=el('dl','vals');
+  const v=[['יצא',nis(s.spend)],[chat?'פניות':'הזמנות',num(res)],[chat?'מחיר לפנייה':'מחיר להזמנה',res?nis(s.spend/res):'—']];
+  if(!chat)v.push(['שווי הזמנות',s.value?nis(s.value):'—']);
+  v.push(['פעמים שהוצגה',num(s.imp)],['לחיצות',num(s.clicks)]);
+  for(const[a,b]of v){const d=el('div');d.append(el('dt',null,a),el('dd',null,b));dl.append(d)}
+  return dl;
+}
+function camp(c,rows){
+  const a=el('article','camp'),h=el('header'),seen=R.filter(r=>r.campaign===c&&r.spend>0).map(r=>r.date).sort().pop();
+  h.append(el('h3',null,NAMES[c]||c));if(NAMES[c])h.append(el('p','orig','השם בפייסבוק: '+c));
+  h.append(T(last)-T(seen||rows[0].date)<=3*DAY?el('p','run good','✓ פעיל'):el('p','run mid','הוצג לאחרונה ב-'+dm(seen||rows[0].date)));
+  a.append(h,vals(sum(rows),c));
+  const ads=[...new Set(rows.map(r=>r.ad))].map(n=>[n,sum(rows.filter(r=>r.ad===n))]).sort((x,y)=>y[1].spend-x[1].spend);
+  for(const[n,s]of ads){const d=el('div','ad');d.append(el('h4',null,'מודעה: '+n),vals(s,c));a.append(d)}
+  return a;
+}
+
+const sec=(h,...k)=>{const s=el('section');s.append(el('h2',null,h),...k);return s};
+const one=(v)=>v.toFixed(1).replace(/\.0$/,'');
+const GN={'נקבה':'נשים','זכר':'גברים','ללא סיווג':'לא ידוע'};
+const label=(n)=>GN[n]||n.replace(/^(\d+)[–-](\d+)$/,'\u2066$1–$2\u2069').replace(/^65\+$/,'\u206665+\u2069');
+function audTable(title,list,chat){
+  const w=el('table','tbl');w.append(el('caption',null,title));
+  const h=el('thead'),tr=el('tr');for(const x of ['קבוצה','אנשים שראו','פעמים לאדם',chat?'פניות':'הזמנות',chat?'מחיר לפנייה':'מחיר להזמנה']){const c=el('th',null,x);c.scope='col';tr.append(c)}h.append(tr);w.append(h);
+  const b=el('tbody');for(const x of list.filter(x=>x.reach>=20)){const res=chat?x.chats:x.orders,q=el('tr'),n=el('th',null,label(x.name));n.scope='row';if(n.textContent.length<13)n.style.whiteSpace='nowrap';q.append(n,el('td',null,num(x.reach)),el('td',null,one(x.freq)),el('td',null,num(res)),el('td',null,res?nis(x.spend/res):'—'));b.append(q)}
+  w.append(b);return w;
+}
+function drawAud(C){
+  const A=C.audience,v=$('#v-aud'),out=[el('p','lead','מי ראה את המודעות בין '+dm(A.from)+' ל-'+dm(A.to)+', לפי פייסבוק.')];
+  const names=Object.keys(A.campaigns).sort((a,b)=>(b===MAIN)-(a===MAIN));
+  out.push(...names.map(c=>{const o=A.campaigns[c],chat=isChat(c),a=el('article','camp'),h=el('header');
+    h.append(el('h3',null,NAMES[c]||c));a.append(h);
+    a.append(el('p','big',num(o.total.reach)+' אנשים ראו את המודעות, '+one(o.total.freq)+' פעמים כל אחד בממוצע.'));
+    for(const x of o.ads.filter(x=>x.v3))a.append(el('p','big','המודעה \u2068'+x.name+'\u2069: '+num(x.v3)+' צפיות של 3 שניות לפחות, מתוכן '+num(x.vfull)+' עד הסוף או 15 שניות. זמן צפייה ממוצע: '+x.vavg+' שניות.'));
+    const age=[...o.age].sort((x,y)=>parseInt(x.name)-parseInt(y.name));
+    a.append(audTable('לפי גיל',age,chat),audTable('לפי מגדר',o.gender,chat),audTable('איפה ראו',o.platform,chat),audTable('לפי מודעה',o.ads,chat));return a}));
+  const tips=C.tips.tips.map(x=>{const d=el('article','card');d.append(el('h3',null,x.title));for(const[l,k]of[['מה ראינו: ','seen'],['מה מציעים: ','do'],['מתי: ','when']]){const q=el('p');q.append(el('b',null,l),x[k]);d.append(q)}return d});
+  const n=el('ul','notes');for(const x of ['פייסבוק מראה קבוצות בלבד, בלי שמות או טלפונים.','כשיש פחות מ-10 הזמנות בקבוצה, המחיר יכול להשתנות הרבה משבוע לשבוע.','אותו אדם יכול להופיע גם בפייסבוק וגם באינסטגרם.'])n.append(el('li',null,x));
+  v.replaceChildren(sec('הקהלים',...out),sec('הצעות לשיפור',el('p','lead','מתאריך '+dm(C.tips.date)+'. שום שינוי לא נעשה בלי אישור של אור.'),...tips),sec('איך לקרוא את הטבלאות',n));
+}
+const ST={draft:['mid','● טיוטה מוכנה, מחכה לאישור'],idea:['mid','● הצעה, עוד לא נבנתה'],approved:['good','✓ אושר, עוד לא תוזמן'],scheduled:['good','✓ מתוזמן'],published:['good','✓ פורסם']};
+function drawPosts(C){
+  const L=C.posts.posts,now=new Date().toLocaleString('sv-SE').slice(0,16),at=(p)=>p.date+' '+p.time,up=L.filter(p=>p.state!=='published'),by=(a,b)=>a.date<b.date?-1:1;
+  const card=(p)=>{const a=el('article','card post'+(p.img?' pic':'')),d=el('div'),late=p.state!=='published'&&at(p)<now;
+    d.append(el('h3',null,p.title),el('p','g',(late?'היה מתוכנן ליום ':'יום ')+DN[dow(p.date)]+' '+dm(p.date)+', '+p.time),el('p',ST[p.state][0],ST[p.state][1]));
+    if(p.need){const q=el('p');q.append(el('b',null,'מה חסר: '),p.need);d.append(q)}
+    if(p.views)d.append(el('p',null,'צפיות: '+p.views.facebook+' בפייסבוק, '+p.views.instagram+' באינסטגרם. בלי קידום בתשלום.'));
+    d.append(el('p','txt',p.text));
+    if(p.img){const i=el('img');i.src=p.img;i.alt='התמונה של הפוסט '+p.title;i.width=440;i.height=440;a.append(d,i)}else a.append(d);return a};
+  const next=up.filter(p=>at(p)>=now).sort(by),late=up.filter(p=>at(p)<now).sort(by),done=L.filter(p=>p.state==='published').sort(by).reverse(),S=[];
+  S.push(sec('הפוסטים הבאים',el('p','lead','התאריכים הם הצעה. פוסט עולה רק אחרי אישור של אור. נבדק ב-'+dm(C.posts.checked)+'.'),...(next.length?next.map(card):[el('p','empty','אין כרגע פוסטים מתוכננים.')])));
+  if(late.length)S.push(sec('עבר המועד, מחכים להחלטה',...late.map(card)));
+  if(done.length)S.push(sec('כבר פורסמו',...done.map(card)));
+  $('#v-posts').replaceChildren(...S);
+}
+function drawEvents(C){
+  const E=C.events,ev=sum(R.filter(r=>isChat(r.campaign))),fromAds=E.closed.filter(e=>e.ad),tot=E.closed.reduce((a,e)=>a+e.amount,0),since=R.filter(r=>isChat(r.campaign)).map(r=>r.date).sort()[0];
+  const nums=el('div','nums');for(const[l,v]of[['יצא על פרסום',nis(ev.spend)],['פניות',num(ev.chats)],['אירועים שנסגרו',E.closed.length?num(E.closed.length):'לא עודכן'],['סכום האירועים',E.closed.length?nis(tot):'לא עודכן']]){const d=el('div');d.append(el('span',null,l),el('strong',null,v));nums.append(d)}
+  const S=[sec('מפנייה ועד סגירה',el('p','lead','כל קמפייני האירועים, מ-'+dm(since)+' ועד '+dm(last)+'.'),nums)];
+  if(fromAds.length)S[0].append(el('p',null,'כל אירוע שהגיע מפרסום ונסגר עלה '+nis(ev.spend/fromAds.length)+' בפרסום.'));
+  const u=[];
+  if(E.form){const a=el('a','cta','עדכון אירוע שנסגר');a.href=E.form;a.target='_blank';a.rel='noopener noreferrer';u.push(a,el('p','hint','ממלאים סוג אירוע, תאריך, סכום, מספר סועדים והאם הגיע מפרסום. בלי שם וטלפון של הלקוח. העדכון מופיע כאן אחרי הבדיקה היומית.'))}
+  else u.push(el('p','empty','כאן יהיה כפתור לעדכון אירוע שנסגר. הוא עוד לא מחובר.'));
+  S.push(sec('עדכון אירוע',...u));
+  const list=[...E.closed].sort((a,b)=>a.date<b.date?1:-1);
+  let body=el('p','empty','עוד לא עודכנו אירועים שנסגרו.');
+  if(list.length){body=el('div','box');body.append(...list.map(e=>goalRow('נסגר ב-'+dm(e.date),nis(e.amount),e.guests?e.guests+' סועדים':'','g',e.ad?'הגיע מפרסום':e.unknown?'לא ידוע מאיפה הגיע':'לא מפרסום')))}
+  S.push(sec('האירועים שנסגרו',body));$('#v-events').replaceChildren(...S);
+}
+let view='results';
+function show(v){view=v;for(const b of document.querySelectorAll('#views button'))b.setAttribute('aria-pressed',b.dataset.v===v);for(const x of ['results','aud','posts','events'])$('#v-'+x).hidden=x!==v;if(v==='results')render();scrollTo(0,0)}
+
+const b64=(s)=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+const fail=(m)=>{$('#upd').textContent='';$('#msg').textContent=m;$('#msg').hidden=false};
+(async()=>{
+  let k=(location.hash.match(/k=([\w-]+)/)||[])[1];
+  try{if(k)localStorage.setItem('shemtov-k',k);else k=localStorage.getItem('shemtov-k')}catch(e){}
+  if(!k)return fail('כדי לראות את הנתונים צריך לפתוח את הקישור המלא, בדיוק כמו שנשלח בוואטסאפ.');
+  let raw,key;
+  try{const r=await fetch('data.txt?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;raw=b64((await r.text()).trim())}
+  catch(e){return fail('הנתונים לא נטענו. כדאי לבדוק את החיבור לאינטרנט ולרענן את הדף.')}
+  try{
+    key=await crypto.subtle.importKey('raw',b64(k),'AES-GCM',false,['decrypt']);
+    const j=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:raw.slice(0,12)},key,raw.slice(12))));
+    R=j.rows.map(r=>({date:r[0],campaign:j.campaigns[r[1]],ad:j.ads[r[2]],spend:r[3],orders:r[4],value:r[5],chats:r[6],imp:r[7],clicks:r[8]}));
+  }catch(e){return fail('הקישור לא מלא או ישן. צריך לבקש מאור את הקישור מחדש.')}
+  periods();
+  $('#upd').textContent='מעודכן עד סוף יום '+DN[dow(last)]+', '+dm(last)+'.'+last.slice(0,4);
+  $('#stale').hidden=Date.now()-T(last)<4*DAY;
+  document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{mode=b.dataset.p;idx=start(mode);render()});
+  $('#prev').onclick=()=>{idx--;render()};$('#next').onclick=()=>{idx++;render()};
+  $('#app').hidden=false;idx=start(mode);
+  show('results');
+  let C=null;
+  for(let i=0;i<3&&!C;i++)try{const q=await fetch('content.txt?t='+Date.now(),{cache:'no-store'});if(!q.ok)throw 0;const c=b64((await q.text()).trim());C=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:c.slice(0,12)},key,c.slice(12))))}catch(e){await new Promise(z=>setTimeout(z,1500))}
+  if(C){drawAud(C);drawPosts(C);drawEvents(C);$('#views').hidden=false;document.querySelectorAll('#views button').forEach(b=>b.onclick=()=>show(b.dataset.v))}
+  // סוף טעינה
+  let w=innerWidth;addEventListener('resize',()=>{if(innerWidth!==w){w=innerWidth;if(view==='results')render()}});
+})();
+</script>
+</body>
+</html>
