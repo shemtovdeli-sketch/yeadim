@@ -53,6 +53,7 @@ h2{font-size:20px;line-height:1.3;margin:0 0 10px;font-weight:700}
 .chart span{font-size:13px;color:var(--soft);height:20px;white-space:nowrap}
 .line{position:absolute;right:0;left:0;border-top:2px dashed var(--ink);opacity:.55;pointer-events:none}
 .hint{color:var(--soft);font-size:15px;margin:8px 0 10px}
+.nums+.camp{margin-top:14px}
 .camp{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:14px;overflow:hidden}
 .camp>header{padding:14px 14px 10px}
 .camp h3{margin:0;font-size:19px;line-height:1.3}
@@ -275,6 +276,24 @@ function drawEvents(C){
   S.push(sec('האירועים שנסגרו',body));$('#v-events').replaceChildren(...S);
 }
 const PF={facebook:'פייסבוק',instagram:'אינסטגרם',tiktok:'טיקטוק'},KD={comment:'תגובה',message:'הודעה פרטית'},IS={waiting:['bad','▲ מחכה לתשובה'],answered:['good','✓ נענתה'],none:['g','לא צריך תשובה']};
+// לייקים, לבבות, שיתופים ושמירות. מספרים בלבד, בלי שמות
+function engTable(title,cols,rows){
+  const w=el('table','tbl'),h=el('thead'),tr=el('tr'),b=el('tbody');w.append(el('caption',null,title));
+  for(const x of cols){const c=el('th',null,x);c.scope='col';tr.append(c)}h.append(tr);
+  for(const[n,...k]of rows){const q=el('tr'),t=el('th',null,n);t.scope='row';q.append(t,...k.map(x=>el('td',null,num(x))));b.append(q)}
+  w.append(h,b);return w}
+function drawEngage(E){
+  if(!E)return[];
+  const sum=(L,k)=>L.reduce((a,x)=>a+x[k],0),nums=el('div','nums');
+  for(const[l,k]of[['לייקים ולבבות','reactions'],['תגובות','comments'],['שיתופים','shares'],['שמירות','saves']]){const d=el('div'),t=sum(E.items,k);d.append(el('span',null,l),el('strong',null,num(t)));if(E.prev&&t>E.prev[k])d.append(el('span','good','\u2066+'+(t-E.prev[k])+'\u2069 מהבדיקה הקודמת'));nums.append(d)}
+  const box=(...k)=>{const b=el('div','camp');b.append(...k);return b};
+  const out=[sec('לייקים, לבבות ושיתופים',el('p','lead','על המודעות, מ-'+dm(E.from)+' עד '+dm(E.to)+'. מספרים בלבד, בלי שמות. זו הספירה של פייסבוק, והיא יכולה להיות שונה מעט ממספר הפניות שלמעלה.'),nums)];
+  const cs=[...new Set(E.items.map(x=>x.campaign))].filter(c=>E.items.some(x=>x.campaign===c&&(x.reactions||x.comments||x.shares||x.saves)));
+  for(const c of cs){const L=E.items.filter(x=>x.campaign===c&&(x.reactions||x.comments||x.shares||x.saves));
+    out[0].append(box(engTable(NAMES[c]||c,['מודעה','לייקים ולבבות','תגובות','שיתופים','שמירות'],L.map(x=>[x.ad.replace(/ ?- ?Copy/,' (עותק)').replace(/(תמונה)(\d)/,'$1 $2')+', '+PF[x.platform],x.reactions,x.comments,x.shares,x.saves]))))}
+  if(E.split&&E.split.length)out.push(sec('לייק או לב?',el('p','lead','רק בפייסבוק רואים את ההפרדה, מהיום שהמודעה עלתה. באינסטגרם זה תמיד לב.'),box(engTable('מודעות בפייסבוק',['מודעה','לייקים','לבבות','אחר'],E.split.map(x=>[x.name+', '+dm(x.date),x.likes,x.hearts,x.other])))));
+  if(E.organic&&E.organic.length)out.push(sec('הפוסטים שלנו',el('p','lead','פוסטים רגילים, בלי כסף.'),box(engTable('פוסטים',['פוסט','לייקים ולבבות','תגובות'],E.organic.map(x=>[x.title+', '+PF[x.platform]+', '+dm(x.date),x.reactions,x.comments])))));
+  return out}
 function drawInbox(C){
   const I=C.inbox,v=$('#v-inbox');if(!I){v.replaceChildren(el('p','empty','עוד אין נתונים על פניות.'));return}
   const L=[...I.items].sort((a,b)=>(a.date+(a.time||''))<(b.date+(b.time||''))?1:-1),n=(s)=>L.filter(x=>x.status===s).length;
@@ -283,10 +302,10 @@ function drawInbox(C){
     if(x.reply){const q=el('p');q.append(el('b',null,x.status==='waiting'?'תשובה מוצעת: ':'מה ענינו: '),x.reply);a.append(q)}return a};
   const box=el('div','box');box.append(...Object.keys(PF).map(k=>goalRow(PF[k],I.auto[k].text,'',I.auto[k].on?'good':'mid',I.auto[k].on?'✓ פועל':'● עוד לא פועל')));
   const w=L.filter(x=>x.status==='waiting'),r=L.filter(x=>x.status!=='waiting');
-  const S=[sec('פניות ותגובות',el('p','lead','מ-'+dm(I.from)+'. נבדק ב-'+dm(I.checked)+'. בלי שמות וטלפונים של לקוחות, ובלי הודעות ספאם.'),nums)];
+  const S=[sec('תגובות והודעות פרטיות',el('p','lead','תגובות מ-'+dm(I.from)+(I.fromMessages?', הודעות פרטיות מ-'+dm(I.fromMessages):'')+'. נבדק ב-'+dm(I.checked)+'. בלי שמות וטלפונים של לקוחות, ובלי הודעות ספאם. הודעות בוואטסאפ לא נכללות כאן.'),nums)];
   if(w.length)S.push(sec('מחכות לתשובה',...w.map(card)));
   if(r.length)S.push(sec('כל השאר',...r.map(card)));
-  S.push(sec('תשובות אוטומטיות',box));v.replaceChildren(...S);
+  S.push(sec('תשובות אוטומטיות',box),...drawEngage(C.engage));v.replaceChildren(...S);
 }
 let view='results';
 function show(v){view=v;for(const b of document.querySelectorAll('#views button'))b.setAttribute('aria-pressed',b.dataset.v===v);for(const x of ['results','aud','posts','events','inbox'])$('#v-'+x).hidden=x!==v;if(v==='results')render();scrollTo(0,0)}
