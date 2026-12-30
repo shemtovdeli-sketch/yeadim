@@ -64,9 +64,9 @@ h2{font-size:20px;line-height:1.3;margin:0 0 10px;font-weight:700}
 .ad{border-top:1px solid var(--line);padding-top:10px;background:#fbf8f0}
 .ad h4{margin:0 0 6px;padding:0 14px;font-size:16px;font-weight:700}
 .empty{color:var(--soft)}
-.views{display:grid;grid-template-columns:repeat(4,1fr);gap:2px}
+.views{display:grid;grid-template-columns:repeat(5,1fr);gap:2px}
 .views[hidden]{display:none}
-.views button{border:0;background:none;color:#dfe6f8;min-height:48px;padding:0 2px;border-bottom:4px solid transparent;font-weight:500;font-size:17px}
+.views button{border:0;background:none;color:#dfe6f8;min-height:48px;padding:0 2px;border-bottom:4px solid transparent;font-weight:500;font-size:16px}
 .views button[aria-pressed=true]{color:#fff;border-color:#fff}
 .lead{margin:0 0 14px}
 .tbl{width:100%;border-collapse:collapse;font-size:16px}
@@ -93,7 +93,7 @@ h2{font-size:20px;line-height:1.3;margin:0 0 10px;font-weight:700}
 </style>
 </head>
 <body>
-<header class="top"><div class="in"><h1>שם טוב – קידום ממומן</h1><p class="upd" id="upd">טוען נתונים…</p></div><nav class="in views" id="views" aria-label="אזורים בדף" hidden><button data-v="results">תוצאות</button><button data-v="aud">קהלים</button><button data-v="posts">פוסטים</button><button data-v="events">אירועים</button></nav></header>
+<header class="top"><div class="in"><h1>שם טוב – קידום ממומן</h1><p class="upd" id="upd">טוען נתונים…</p></div><nav class="in views" id="views" aria-label="אזורים בדף" hidden><button data-v="results">תוצאות</button><button data-v="aud">קהלים</button><button data-v="posts">פוסטים</button><button data-v="events">אירועים</button><button data-v="inbox">פניות</button></nav></header>
 <div class="stale" id="stale" hidden><div class="in">הנתונים לא עודכנו כבר כמה ימים. המספרים כאן נכונים עד התאריך שלמעלה.</div></div>
 <div class="in" id="msg" role="status" hidden></div>
 <div id="app" hidden>
@@ -120,6 +120,7 @@ h2{font-size:20px;line-height:1.3;margin:0 0 10px;font-weight:700}
 <main class="in" id="v-aud" hidden></main>
 <main class="in" id="v-posts" hidden></main>
 <main class="in" id="v-events" hidden></main>
+<main class="in" id="v-inbox" hidden></main>
 </div>
 <script>
 'use strict';
@@ -273,8 +274,22 @@ function drawEvents(C){
   if(list.length){body=el('div','box');body.append(...list.map(e=>goalRow('נסגר ב-'+dm(e.date),nis(e.amount),e.guests?e.guests+' סועדים':'','g',e.ad?'הגיע מפרסום':e.unknown?'לא ידוע מאיפה הגיע':'לא מפרסום')))}
   S.push(sec('האירועים שנסגרו',body));$('#v-events').replaceChildren(...S);
 }
+const PF={facebook:'פייסבוק',instagram:'אינסטגרם',tiktok:'טיקטוק'},KD={comment:'תגובה',message:'הודעה פרטית'},IS={waiting:['bad','▲ מחכה לתשובה'],answered:['good','✓ נענתה'],none:['g','לא צריך תשובה']};
+function drawInbox(C){
+  const I=C.inbox,v=$('#v-inbox');if(!I){v.replaceChildren(el('p','empty','עוד אין נתונים על פניות.'));return}
+  const L=[...I.items].sort((a,b)=>(a.date+(a.time||''))<(b.date+(b.time||''))?1:-1),n=(s)=>L.filter(x=>x.status===s).length;
+  const nums=el('div','nums');for(const[l,k]of[['פניות ותגובות',L.length],['מחכות לתשובה',n('waiting')],['נענו',n('answered')],['לא צריך תשובה',n('none')]]){const d=el('div');d.append(el('span',null,l),el('strong',null,num(k)));nums.append(d)}
+  const card=(x)=>{const a=el('article','card');a.append(el('h3',null,x.topic),el('p','g',KD[x.kind]+' ב'+PF[x.platform]+', יום '+DN[dow(x.date)]+' '+dm(x.date)+(x.time?', '+x.time:'')),el('p',IS[x.status][0],IS[x.status][1]+(x.status==='answered'&&x.by?' על ידי '+x.by:'')));
+    if(x.reply){const q=el('p');q.append(el('b',null,x.status==='waiting'?'תשובה מוצעת: ':'מה ענינו: '),x.reply);a.append(q)}return a};
+  const box=el('div','box');box.append(...Object.keys(PF).map(k=>goalRow(PF[k],I.auto[k].text,'',I.auto[k].on?'good':'mid',I.auto[k].on?'✓ פועל':'● עוד לא פועל')));
+  const w=L.filter(x=>x.status==='waiting'),r=L.filter(x=>x.status!=='waiting');
+  const S=[sec('פניות ותגובות',el('p','lead','מ-'+dm(I.from)+'. נבדק ב-'+dm(I.checked)+'. בלי שמות וטלפונים של לקוחות, ובלי הודעות ספאם.'),nums)];
+  if(w.length)S.push(sec('מחכות לתשובה',...w.map(card)));
+  if(r.length)S.push(sec('כל השאר',...r.map(card)));
+  S.push(sec('תשובות אוטומטיות',box));v.replaceChildren(...S);
+}
 let view='results';
-function show(v){view=v;for(const b of document.querySelectorAll('#views button'))b.setAttribute('aria-pressed',b.dataset.v===v);for(const x of ['results','aud','posts','events'])$('#v-'+x).hidden=x!==v;if(v==='results')render();scrollTo(0,0)}
+function show(v){view=v;for(const b of document.querySelectorAll('#views button'))b.setAttribute('aria-pressed',b.dataset.v===v);for(const x of ['results','aud','posts','events','inbox'])$('#v-'+x).hidden=x!==v;if(v==='results')render();scrollTo(0,0)}
 
 const b64=(s)=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
 const fail=(m)=>{$('#upd').textContent='';$('#msg').textContent=m;$('#msg').hidden=false};
@@ -299,7 +314,7 @@ const fail=(m)=>{$('#upd').textContent='';$('#msg').textContent=m;$('#msg').hidd
   show('results');
   let C=null;
   for(let i=0;i<3&&!C;i++)try{const q=await fetch('content.txt?t='+Date.now(),{cache:'no-store'});if(!q.ok)throw 0;const c=b64((await q.text()).trim());C=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:c.slice(0,12)},key,c.slice(12))))}catch(e){await new Promise(z=>setTimeout(z,1500))}
-  if(C){drawAud(C);drawPosts(C);drawEvents(C);$('#views').hidden=false;document.querySelectorAll('#views button').forEach(b=>b.onclick=()=>show(b.dataset.v))}
+  if(C){drawAud(C);drawPosts(C);drawEvents(C);drawInbox(C);$('#views').hidden=false;document.querySelectorAll('#views button').forEach(b=>b.onclick=()=>show(b.dataset.v))}
   // סוף טעינה
   let w=innerWidth;addEventListener('resize',()=>{if(innerWidth!==w){w=innerWidth;if(view==='results')render()}});
 })();
